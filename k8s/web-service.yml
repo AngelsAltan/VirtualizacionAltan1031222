@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: web-service
+spec:
+  type: NodePort
+  selector:
+    app: web
+  ports:
+    - name: http
+      port: 5535
+      targetPort: 5535
+      nodePort: 30535
+    - name: https
+      port: 443
+      targetPort: 443
+      nodePort: 30443
